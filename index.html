@@ -6,11 +6,27 @@
     <meta name="description" content="绘墙者 Wallwright：一步成墙，墙挡猎手，也挡你自己——12 宗案卷的 2D 策略潜行解谜，程序化美术与配乐，打开即玩。" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>Wallwright · 绘墙者</title>
-    <style>html,body{background:#05060a;height:100%;margin:0;overflow:hidden}#game{width:100vw;height:100vh;display:block}</style>
-    <script type="module" crossorigin src="./assets/index-CtN4BBLA.js"></script>
+    <style>html,body{background:#05060a;height:100%;margin:0;overflow:hidden}#game{width:100vw;height:100vh;display:block}#touch-tip{display:none}@media (hover:none),(pointer:coarse),(width<=820px){#touch-tip{z-index:20;box-sizing:border-box;color:#dff8f4;background:#051016f0;border:1px solid #3ef0d88c;border-radius:12px;align-items:flex-start;gap:10px;padding:12px 12px 12px 14px;font:500 13px/1.55 Noto Sans SC,Microsoft YaHei,sans-serif;display:flex;position:fixed;bottom:12px;left:12px;right:12px;box-shadow:0 8px 30px #00000073}#touch-tip b{color:#5cf5de}#touch-tip button{color:#eafffb;background:#3ef0d81f;border:1px solid #9dfff080;border-radius:8px;flex:none;margin-top:1px;padding:5px 10px;font:600 12px/1.2 Noto Sans SC,Microsoft YaHei,sans-serif}}</style>
+    <script type="module" crossorigin src="./assets/index-DbEZI3e2.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DI-_6jkS.css">
   </head>
   <body>
     <canvas id="game"></canvas>
+    <div id="touch-tip" role="note" aria-label="设备提示">
+      <div><b>本作按电脑键盘设计</b>：请在电脑上用 Chrome / Edge 打开试玩。<br>WASD / 方向键移动，空格冲刺，Enter 开始。</div>
+      <button id="touch-tip-close" type="button">知道了</button>
+    </div>
+    <script>
+      (function () {
+        var tip = document.getElementById('touch-tip');
+        var btn = document.getElementById('touch-tip-close');
+        if (!tip || !btn) return;
+        try { if (sessionStorage.getItem('wallwright.touchTip') === '1') tip.style.display = 'none'; } catch (e) {}
+        btn.addEventListener('click', function () {
+          tip.style.display = 'none';
+          try { sessionStorage.setItem('wallwright.touchTip', '1'); } catch (e) {}
+        });
+      })();
+    </script>
   </body>
 </html>
